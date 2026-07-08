@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox prefHeight="500.0" prefWidth="850.0" spacing="15.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.AppController">
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+   <children>
+      <VBox prefWidth="350.0" spacing="12.0" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 10;">
+         <children>
+            <Label text="Datos del Producto" >
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            
+            <Label text="Tipo de Producto:" />
+            <HBox spacing="20.0">
+               <children>
+                  <RadioButton fx:id="rbMedicamento" mnemonicParsing="false" onAction="#cambiarTipoProducto" selected="true" text="Medicamento">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="grupoTipo" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="rbSuplemento" mnemonicParsing="false" onAction="#cambiarTipoProducto" text="Suplemento" toggleGroup="$grupoTipo" />
+               </children>
+            </HBox>
+            
+            <Label text="Nombre Comercial:" />
+            <TextField fx:id="txtNombre" promptText="Ej: Ibuprofeno 600" />
+            
+            <Label text="Dosis / Presentación:" />
+            <TextField fx:id="txtDosis" promptText="Ej: 600 mg o 10 ml" />
+            
+            <Label text="Fecha de Vencimiento:" />
+            <DatePicker fx:id="dpVencimiento" prefWidth="330.0" promptText="Seleccione fecha" />
+            
+            <VBox fx:id="panelMedicamento" spacing="5.0">
+               <children>
+                  <RadioButton fx:id="rbRecetaSi" mnemonicParsing="false" text="Requiere Receta Médica">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="grupoReceta" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="rbRecetaNo" mnemonicParsing="false" selected="true" text="Venta Libre" toggleGroup="$grupoReceta" />
+               </children>
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </VBox>
+            
+            <VBox fx:id="panelSuplemento" disable="true" spacing="5.0">
+               <children>
+                  <Label text="Objetivo del Suplemento:" />
+                  <ComboBox fx:id="cmbObjetivo" prefWidth="330.0" promptText="Seleccione objetivo" />
+               </children>
+            </VBox>
+            
+            <HBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#agregarProducto" prefWidth="100.0" text="Agregar" />
+                  <Button mnemonicParsing="false" onAction="#modificarProducto" prefWidth="100.0" text="Modificar" />
+                  <Button mnemonicParsing="false" onAction="#limpiarFormulario" prefWidth="100.0" text="Limpiar" />
+               </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+      </VBox>
+      
+      <VBox HBox.hgrow="ALWAYS" spacing="10.0">
+         <children>
+            <Label text="Inventario de Don Alberto">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            <ListView fx:id="lvProductos" onMouseClicked="#seleccionarProducto" VBox.vgrow="ALWAYS" />
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label fx:id="lblEstado" text="Programa iniciado correctamente." textFill="#4d4d4d" />
+                  <Button mnemonicParsing="false" onAction="#eliminarProducto" style="-fx-background-color: #ff4d4d; -fx-text-fill: white;" text="Eliminar Seleccionado" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</HBox>
